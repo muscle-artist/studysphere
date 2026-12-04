@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudySphere - A student learning hub for research, revision and productivity.">
+  <title>StudySphere | Learn Smarter</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="./Study Sphere.png" alt="StudySphere logo" class="brand-logo">
+      <div class="brand-text">
+        <h2>StudySphere</h2>
+        <p>STUDY SMARTER</p>
+      </div>
+    </div>
+
+    <div class="profile">
+      <div class="avatar">S</div>
+      <div>
+        <strong>Student Workspace</strong>
+        <small>Personal learning hub</small>
+      </div>
+    </div>
+
+    <p class="nav-heading">WORKSPACE</p>
+    <nav class="navigation">
+      <button class="nav-link active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+      <button class="nav-link" data-page="research">⌕ <span>Research Lab</span></button>
+      <button class="nav-link" data-page="tutor">✧ <span>AI Tutor</span></button>
+      <button class="nav-link" data-page="flashcards">▤ <span>Flashcards & Quiz</span></button>
+      <button class="nav-link" data-page="planner">▦ <span>Study Planner</span></button>
+      <button class="nav-link" data-page="writing">✎ <span>Writing Studio</span></button>
+      <button class="nav-link" data-page="presentations">▣ <span>Presentation Studio</span></button>
+    </nav>
+
+    <p class="nav-heading">PROJECT</p>
+    <nav class="navigation">
+      <button class="nav-link" data-page="about">ⓘ <span>About StudySphere</span></button>
+      <button class="nav-link" data-page="tools">✧ <span>AI Tools Used</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-note">
+        <span>✦ A little reminder</span>
+        <p>Small progress is still progress. Keep learning!</p>
+      </div>
+      <small>STUDYSPHERE © 2026</small>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      <div class="breadcrumb">Workspace / <strong id="currentPage">Dashboard</strong></div>
+      <div class="top-actions">
+        <span class="status-dot"></span>
+        <span class="status-text">Learning mode</span>
+        <div class="top-avatar">S</div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboard">
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p>
+          <h1>Welcome back, <span class="gradient-text">Learner!</span> ✨</h1>
+          <p class="subtitle">Your next big achievement starts with what you learn today.</p>
+        </div>
+        <div class="date-card">
+          <span>📅 TODAY</span>
+          <strong id="todayDate">Loading...</strong>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="hero-tag">✦ LEARN SMARTER, NOT HARDER</span>
+          <h2>Your knowledge.<br>One smarter universe.</h2>
+          <p>Research, understand, practise and create — all in one learning space.</p>
+          <button class="primary-btn" data-go="research">Explore your workspace →</button>
+        </div>
+        <div class="hero-art">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit-center">✦</div>
+          <span class="orbit-icon icon-one">📚</span>
+          <span class="orbit-icon icon-two">💡</span>
+          <span class="orbit-icon icon-three">🧠</span>
+          <span class="orbit-icon icon-four">🚀</span>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div><h2>Your learning overview</h2><p>A snapshot of your workspace.</p></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon purple">📚</div><span>Study tasks</span><h2 id="taskStat">0</h2><small>Tasks created</small></div>
+        <div class="stat-card"><div class="stat-icon blue">📝</div><span>Notes created</span><h2 id="noteStat">0</h2><small>Saved research notes</small></div>
+        <div class="stat-card"><div class="stat-icon green">🎯</div><span>Tasks completed</span><h2 id="completedStat">0</h2><small>Keep going!</small></div>
+        <div class="stat-card"><div class="stat-icon orange">🃏</div><span>Flashcards</span><h2 id="cardStat">5</h2><small>Available to practise</small></div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="panel">
+          <div class="panel-heading">
+            <div><h3>Today's priorities</h3><p>Your upcoming study tasks</p></div>
+            <button class="text-btn" data-go="planner">View all →</button>
+          </div>
+          <div id="dashboardTasks" class="compact-tasks">
+            <p class="empty-state">No tasks yet. Add one in your planner!</p>
+          </div>
+        </div>
+        <div class="panel quote-panel">
+          <div class="quote-symbol">“</div>
+          <h3>Thought of the day</h3>
+          <p>Education is not the learning of facts, but the training of the mind to think.</p>
+          <small>— Albert Einstein</small>
+        </div>
+      </div>
+
+      <div class="section-heading"><div><h2>Quick access</h2><p>Jump straight into learning.</p></div></div>
+      <div class="quick-grid">
+        <button class="quick-card" data-go="tutor"><span>🧠</span><strong>Ask AI Tutor</strong><small>Understand concepts</small></button>
+        <button class="quick-card" data-go="flashcards"><span>🃏</span><strong>Practise</strong><small>Test your knowledge</small></button>
+        <button class="quick-card" data-go="writing"><span>✍️</span><strong>Improve writing</strong><small>Polish your drafts</small></button>
+        <button class="quick-card" data-go="planner"><span>📅</span><strong>Plan your day</strong><small>Organize your tasks</small></button>
+      </div>
+    </section>
+
+    <!-- RESEARCH LAB -->
+    <section class="page" id="research">
+      <div class="page-intro">
+        <p class="eyebrow">KNOWLEDGE STARTS HERE</p>
+        <h1>AI Research <span class="gradient-text">Lab</span> 🔍</h1>
+        <p class="subtitle">Organize your research, capture ideas and build meaningful notes.</p>
+      </div>
+      <div class="panel research-panel">
+        <h3>Research workspace</h3>
+        <p>Enter a topic and create your own research notes.</p>
+        <label for="researchTopic">Research topic</label>
+        <input id="researchTopic" class="field" placeholder="e.g. Artificial Intelligence in Education">
+        <label for="researchNotes">Your research findings</label>
+        <textarea id="researchNotes" class="field textarea" rows="6" placeholder="Write or paste your findings here..."></textarea>
+        <div class="button-row">
+          <button class="primary-btn" id="saveResearch">Save research notes</button>
+          <button class="secondary-btn" id="clearResearch">Clear</button>
+        </div>
+        <p class="tool-credit">Related student tools: NotebookLM, Perplexity AI and Notion AI. These are suggested tools, not live integrations.</p>
+      </div>
+      <div class="section-heading"><div><h2>Saved research</h2><p>Your collected knowledge.</p></div></div>
+      <div id="savedNotes" class="notes-grid"><p class="empty-state">Your saved notes will appear here.</p></div>
+    </section>
+
+    <!-- AI TUTOR -->
+    <section class="page" id="tutor">
+      <div class="page-intro">
+        <p class="eyebrow">LEARN AT YOUR OWN PACE</p>
+        <h1>Your AI <span class="gradient-text">Tutor</span> 🧠</h1>
+        <p class="subtitle">Ask questions and explore sample explanations.</p>
+      </div>
+      <div class="panel tutor-panel">
+        <div class="tutor-heading">
+          <div class="tutor-avatar">✧</div>
+          <div><h3>StudySphere Learning Assistant</h3><small><span class="status-dot"></span> Interactive demonstration</small></div>
+        </div>
+        <div class="chat-window" id="chatWindow">
+          <div class="chat-message bot-message">
+            <div class="message-avatar">✧</div>
+            <div class="message-bubble">Hello! 👋 I'm your learning assistant. Ask me about HTML, Python, AI, mathematics or general study concepts. I'll demonstrate a sample explanation!</div>
+          </div>
+        </div>
+        <div class="suggestions">
+          <button class="suggestion" data-question="What is Artificial Intelligence?">What is AI?</button>
+          <button class="suggestion" data-question="Explain Python loops">Python loops</button>
+          <button class="suggestion" data-question="What is machine learning?">Machine learning</button>
+        </div>
+        <div class="chat-input-row">
+          <input id="tutorInput" class="field" placeholder="Ask a learning question...">
+          <button class="primary-btn" id="sendQuestion">Send ↑</button>
+        </div>
+        <p class="tool-credit">Inspired by ChatGPT Study Mode and Khanmigo. Sample responses are predefined; no live AI connection.</p>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS & QUIZ -->
+    <section class="page" id="flashcards">
+      <div class="page-intro">
+        <p class="eyebrow">PRACTISE MAKES PROGRESS</p>
+        <h1>Flashcards & <span class="gradient-text">Quiz</span> 🃏</h1>
+        <p class="subtitle">Test your understanding with active recall.</p>
+      </div>
+
+      <div class="panel flashcard-panel">
+        <div class="panel-heading">
+          <div><h3>StudySphere flashcards</h3><p>Click the card to reveal the answer.</p></div>
+          <span class="pill">ACTIVE RECALL</span>
+        </div>
+        <button class="flashcard" id="flashcard" type="button" aria-label="Reveal flashcard answer">
+          <span class="card-label" id="cardLabel">QUESTION</span>
+          <h2 id="cardQuestion">What does HTML stand for?</h2>
+          <p id="cardAnswer" class="hidden">HyperText Markup Language</p>
+          <small id="cardHint">Click to reveal answer ↗</small>
+        </button>
+        <div class="button-row center">
+          <button class="secondary-btn" id="prevCard">← Previous</button>
+          <span id="cardCounter" class="card-counter">Card 1 of 5</span>
+          <button class="primary-btn" id="nextCard">Next →</button>
+        </div>
+      </div>
+
+      <div class="panel flashcard-panel quizlet-panel">
+        <div class="panel-heading">
+          <div><h3>Study with Quizlet</h3><p>Open the external interactive flashcard activity.</p></div>
+          <span class="pill">QUIZLET</span>
+        </div>
+        <div class="quizlet-fallback">
+          <div class="quizlet-icon">📚</div>
+          <h2>Continue learning with Quizlet</h2>
+          <p>Use the linked Quizlet set for additional flashcard practice and revision.</p>
+          <a href="https://quizlet.com/1240060626/flashcards/?i=7eywtk&x=1jj1" target="_blank" rel="noopener noreferrer" class="primary-btn">Open Quizlet Flashcards ↗</a>
+        </div>
+        <p class="tool-credit">Quizlet is opened as an external learning activity; it is not embedded into StudySphere.</p>
+      </div>
+
+      <div class="panel quiz-panel">
+        <div class="panel-heading"><div><h3>Quick knowledge check</h3><p>Choose the correct answer.</p></div></div>
+        <div id="quizArea">
+          <p id="quizQuestion" class="quiz-question"></p>
+          <div id="quizOptions" class="quiz-options"></div>
+          <p id="quizFeedback" class="feedback" aria-live="polite"></p>
+          <button id="nextQuiz" class="primary-btn">Next question →</button>
+        </div>
+        <p class="tool-credit">Quiz questions and functionality developed with assistance from ChatGPT.</p>
+      </div>
+    </section>
+
+    <!-- PLANNER -->
+    <section class="page" id="planner">
+      <div class="page-intro">
+        <p class="eyebrow">MAKE YOUR TIME COUNT</p>
+        <h1>Study <span class="gradient-text">Planner</span> 📅</h1>
+        <p class="subtitle">Turn your goals into manageable daily actions.</p>
+      </div>
+      <div class="planner-layout">
+        <div class="panel">
+          <h3>Create a study task</h3>
+          <p>What would you like to accomplish?</p>
+          <form id="taskForm">
+            <label for="taskTitle">Task name</label>
+            <input id="taskTitle" class="field" placeholder="e.g. Complete Python assignment" required>
+            <label for="taskSubject">Subject / Category</label>
+            <select id="taskSubject" class="field">
+              <option>Programming</option><option>Mathematics</option><option>AI & Technology</option><option>Research</option><option>Other</option>
+            </select>
+            <label for="taskDate">Due date</label>
+            <input type="date" id="taskDate" class="field">
+            <button class="primary-btn full-btn" type="submit">+ Add task</button>
+          </form>
+          <p class="tool-credit">The planner is a StudySphere feature. Notion AI and Taskade are examples of related planning tools.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-heading"><div><h3>Your tasks</h3><p>Track your progress.</p></div></div>
+          <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+          <p id="progressText" class="progress-text">0% completed</p>
+          <div id="taskList" class="task-list"><p class="empty-state">No tasks added yet.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WRITING STUDIO -->
+    <section class="page" id="writing">
+      <div class="page-intro">
+        <p class="eyebrow">EXPRESS YOUR IDEAS</p>
+        <h1>Writing <span class="gradient-text">Studio</span> ✍️</h1>
+        <p class="subtitle">Review your writing and improve its clarity.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-heading"><div><h3>Your writing workspace</h3><p>Paste a paragraph to review.</p></div></div>
+        <label for="writingInput">Original text</label>
+        <textarea id="writingInput" class="field textarea" rows="7" placeholder="Write your paragraph here..."></textarea>
+        <div class="writing-stats"><span id="wordCount">0 words</span><span id="charCount">0 characters</span></div>
+        <button class="primary-btn" id="reviewWriting">Review my writing ✦</button>
+        <div id="writingOutput" class="output-box hidden">
+          <h3>Writing review</h3>
+          <p id="writingResult"></p>
+          <small>This demonstration provides basic feedback, not a full AI grammar analysis.</small>
+        </div>
+        <p class="tool-credit">Grammarly, QuillBot and ChatGPT are examples of tools that can support writing workflows. This built-in review is rule-based.</p>
+      </div>
+    </section>
+
+    <!-- PRESENTATION STUDIO -->
+    <section class="page" id="presentations">
+      <div class="page-intro">
+        <p class="eyebrow">TURN IDEAS INTO IMPACT</p>
+        <h1>Presentation <span class="gradient-text">Studio</span> 📊</h1>
+        <p class="subtitle">Plan a structured presentation from your project idea.</p>
+      </div>
+      <div class="panel">
+        <h3>Presentation outline builder</h3>
+        <label for="presentationTopic">Presentation topic</label>
+        <input id="presentationTopic" class="field" placeholder="Enter your presentation topic">
+        <label for="presentationAudience">Target audience</label>
+        <select id="presentationAudience" class="field">
+          <option>College students</option><option>Faculty and mentors</option><option>Industry professionals</option><option>General audience</option>
+        </select>
+        <button class="primary-btn" id="generatePresentation">Generate outline ✦</button>
+        <div id="presentationOutput" class="output-box hidden">
+          <h3>Your presentation outline</h3>
+          <div id="slideList"></div>
+        </div>
+        <p class="tool-credit">The outline builder is a predefined StudySphere feature. Gamma, Canva Magic Studio and Pitch are related presentation tools.</p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="page" id="about">
+      <div class="page-intro">
+        <p class="eyebrow">THE IDEA BEHIND THE PLATFORM</p>
+        <h1>About <span class="gradient-text">StudySphere</span> ✦</h1>
+        <p class="subtitle">A student-focused concept for a smarter learning experience.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Project overview</h2>
+        <p>StudySphere is a web-based student learning hub designed to demonstrate how AI-powered tools can support different stages of the academic journey. It brings research, concept learning, revision, task management, writing and presentation planning into one organized interface.</p>
+      </div>
+
+      <div class="panel ai-credits-panel">
+        <div class="credits-intro">
+          <p class="eyebrow">BEHIND THE PROJECT</p>
+          <h2>Tools that helped bring <span class="gradient-text">StudySphere</span> to life ✨</h2>
+          <p class="subtitle">Five tools used during different stages of research, design, development and learning.</p>
+        </div>
+
+        <div class="ai-tools-grid">
+          <article class="ai-tool-card">
+            <div class="tool-top"><div class="tool-symbol">✳</div><span class="tool-number">01</span></div>
+            <h3>ChatGPT</h3>
+            <p class="tool-category">Planning & Development</p>
+            <p>Used for brainstorming, planning the website structure, generating and refining HTML, CSS and JavaScript, and troubleshooting code.</p>
+            <div class="tool-contribution"><strong>Contribution</strong><span>Website planning, code assistance and debugging</span></div>
+          </article>
+
+          <article class="ai-tool-card">
+            <div class="tool-top"><div class="tool-symbol">✦</div><span class="tool-number">02</span></div>
+            <h3>Google Gemini</h3>
+            <p class="tool-category">Research & Documentation</p>
+            <p>Used to assist with preparing the AI tools research document and assignment PDF.</p>
+            <div class="tool-contribution"><strong>Contribution</strong><span>Research documentation and PDF preparation</span></div>
+          </article>
+
+          <article class="ai-tool-card">
+            <div class="tool-top"><div class="tool-symbol">C</div><span class="tool-number">03</span></div>
+            <h3>Canva</h3>
+            <p class="tool-category">Visual Design & Branding</p>
+            <p>Used to create the StudySphere logo and establish the visual identity of the project.</p>
+            <div class="tool-contribution"><strong>Contribution</strong><span>Logo design and visual branding</span></div>
+          </article>
+
+          <article class="ai-tool-card">
+            <div class="tool-top"><div class="tool-symbol">G</div><span class="tool-number">04</span></div>
+            <h3>Grammarly</h3>
+            <p class="tool-category">Writing & Proofreading</p>
+            <p>Used to review written content for grammar, spelling, clarity and readability.</p>
+            <div class="tool-contribution"><strong>Contribution</strong><span>Proofreading and content refinement</span></div>
+          </article>
+
+          <article class="ai-tool-card">
+            <div class="tool-top"><div class="tool-symbol">Q</div><span class="tool-number">05</span></div>
+            <h3>Quizlet</h3>
+            <p class="tool-category">Interactive Learning</p>
+            <p>Used as an external flashcard activity to support active recall and revision.</p>
+            <div class="tool-contribution"><strong>Contribution</strong><span>Flashcard-based learning and revision</span></div>
+            <a href="https://quizlet.com/1240060626/flashcards/?i=7eywtk&x=1jj1" target="_blank" rel="noopener noreferrer" class="quizlet-credit-link">Explore Quizlet activity ↗</a>
+          </article>
+        </div>
+
+        <div class="ai-credits-footer">
+          <h3>Human creativity, AI assistance. 💡</h3>
+          <p>StudySphere was developed by combining human creativity, independent decision-making and AI-assisted tools. These tools assisted the project workflow; they are not all connected to the website as live services.</p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="panel"><div class="info-icon">⚠️</div><h3>Problem statement</h3><p>Students often use separate platforms for research, note-making, tutoring, revision and project management. Switching between these tools can make academic workflows fragmented and difficult to organize.</p></div>
+        <div class="panel"><div class="info-icon">🎯</div><h3>Objectives</h3><ul><li>Demonstrate AI-assisted learning.</li><li>Organize academic activities.</li><li>Encourage active recall and practice.</li><li>Improve research and communication workflows.</li><li>Introduce responsible use of AI.</li></ul></div>
+        <div class="panel"><div class="info-icon">⚙️</div><h3>Methodology</h3><p>The project uses HTML, CSS and JavaScript to create a responsive interactive prototype. Its features are mapped to real student AI tools and their described uses.</p></div>
+        <div class="panel"><div class="info-icon">🚀</div><h3>Future scope</h3><ul><li>Secure student accounts.</li><li>Actual AI API integrations.</li><li>Cloud-based notes and syncing.</li><li>Personalized learning recommendations.</li><li>Progress analytics.</li></ul></div>
+      </div>
+
+      <div class="panel">
+        <h2>Conclusion</h2>
+        <p>StudySphere demonstrates how AI tools can complement student learning by connecting research, understanding, practice and organization. The project highlights the importance of using AI as a learning assistant while maintaining independent thinking, verification and academic integrity.</p>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="page" id="tools">
+      <div class="page-intro">
+        <p class="eyebrow">POWERED BY IDEAS, INSPIRED BY AI</p>
+        <h1>AI Tools <span class="gradient-text">Used</span> ✧</h1>
+        <p class="subtitle">Student AI tools referenced in this project.</p>
+      </div>
+      <div class="tools-grid">
+        <div class="tool-card"><span>📚</span><div><h3>NotebookLM</h3><p>Study guides, quizzes and grounded summaries from uploaded material.</p></div><small>Research Lab inspiration</small></div>
+        <div class="tool-card"><span>🔍</span><div><h3>Perplexity AI</h3><p>Conversational research and sourced information discovery.</p></div><small>Research Lab inspiration</small></div>
+        <div class="tool-card"><span>🧠</span><div><h3>ChatGPT Study Mode</h3><p>Step-by-step explanations and interactive problem-solving.</p></div><small>Tutor inspiration</small></div>
+        <div class="tool-card"><span>🎓</span><div><h3>Khanmigo</h3><p>Socratic tutoring through guided questions and hints.</p></div><small>Tutor inspiration</small></div>
+        <div class="tool-card"><span>🃏</span><div><h3>Quizlet</h3><p>Flashcards, practice tests and revision activities.</p></div><small>External flashcard activity</small></div>
+        <div class="tool-card"><span>🗂️</span><div><h3>Notion AI</h3><p>Note organization, action items and study schedules.</p></div><small>Planner inspiration</small></div>
+        <div class="tool-card"><span>📅</span><div><h3>Taskade</h3><p>Task lists, timelines and collaborative project planning.</p></div><small>Planner inspiration</small></div>
+        <div class="tool-card"><span>✅</span><div><h3>Grammarly</h3><p>Writing clarity, grammar and academic tone improvement.</p></div><small>Writing workflow</small></div>
+        <div class="tool-card"><span>🔄</span><div><h3>QuillBot</h3><p>Paraphrasing and summarization assistance.</p></div><small>Writing inspiration</small></div>
+        <div class="tool-card"><span>📊</span><div><h3>Gamma</h3><p>Presentation and document generation from prompts.</p></div><small>Presentation inspiration</small></div>
+        <div class="tool-card"><span>🎨</span><div><h3>Canva Magic Studio</h3><p>Visual design, posters and presentation creation.</p></div><small>Design workflow</small></div>
+        <div class="tool-card"><span>🎯</span><div><h3>Pitch</h3><p>Collaborative presentation creation and slide editing.</p></div><small>Presentation inspiration</small></div>
+      </div>
+      <div class="panel note-panel">
+        <strong>Academic transparency</strong>
+        <p>This list contains tools referenced in the research and used as inspiration for StudySphere features. The website is an independent prototype. It does not currently connect to these services or reproduce their complete functionality. The five tools credited in the project workflow are identified separately in the About section.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>✦ StudySphere — Learn Smarter, Every Day.</span>
+      <span>AI & Prompt Engineering Project | 2026</span>
+    </footer>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
